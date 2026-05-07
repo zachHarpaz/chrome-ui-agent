@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" aria-hidden="true">
+          <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <rect class="brand__mark-bg" x="0" y="0" width="32" height="32" rx="8" />
+            <path class="brand__mark-glyph" d="M10 10v9a6 6 0 0 0 12 0v-9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle class="brand__mark-dot" cx="24.5" cy="9" r="2.2" />
+          </svg>
+        </a>
+        <div class="brand__text">
+          <h1>UI Agent</h1>
+        </div>
+        <nav class="topbar__nav">
+          <button id="undoButton" type="button" class="iconbtn" title="Undo last step" aria-label="Undo last step">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h7a3 3 0 0 1 0 6H6" /><path d="M5 5 2 8l3 3" /></svg>
+          </button>
+          <button id="settingsButton" type="button" class="iconbtn" title="Settings" aria-label="Open settings">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2" /><path d="M8 1v2M8 13v2M15 8h-2M3 8H1M12.95 3.05l-1.41 1.41M4.46 11.54l-1.41 1.41M12.95 12.95l-1.41-1.41M4.46 4.46 3.05 3.05" /></svg>
+          </button>
+        </nav>
+      </header>
+
+      <section class="page-card" aria-label="Connected page">
+        <span class="page-card__indicator" aria-hidden="true"></span>
+        <div class="page-card__body">
+          <p id="pageLabel" class="page-card__title">No page connected</p>
+          <p id="pageMeta" class="page-card__host">—</p>
+        </div>
+      </section>
+
+      <section class="status" aria-live="polite">
+        <span id="statusDot" class="status__dot" data-mode="idle" aria-hidden="true"></span>
+        <span id="status" class="status__text">Open a page, then describe the workflow you want.</span>
+        <button id="stopButton" type="button" class="status__stop">Stop</button>
+      </section>
+
+      <section class="controls" aria-label="Agent controls">
+        <label class="switch">
+          <input id="persistToggle" type="checkbox" checked />
+          <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+          <span class="switch__label">Persist for page</span>
+        </label>
+        <button id="discoverButton" type="button" class="textbtn">
+          <span>Map page</span>
+          <span class="textbtn__arrow" aria-hidden="true">→</span>
+        </button>
+      </section>
+
+      <section class="presets" aria-label="Templates">
+        <header class="section-head">
+          <span>Templates</span>
+          <span class="section-head__rule" aria-hidden="true"></span>
+        </header>
+        <div class="presets__grid">
+          <button type="button" class="preset" data-prompt="Build a polished focus mode: hide distractions, sharpen the hierarchy of the main content, and add a compact command dock with the 4 most useful actions inferred from the page.">
+            <span class="preset__name">Focus dock</span>
+            <span class="preset__desc">distraction-free + dock</span>
+          </button>
+          <button type="button" class="preset" data-prompt="Turn this page into an operator workspace: denser layout, clearer sections, a primary action emphasized, and a summaryCockpit with KPIs/labels inferred from the page.">
+            <span class="preset__name">Workspace</span>
+            <span class="preset__desc">dense ops view</span>
+          </button>
+          <button type="button" class="preset" data-prompt="Add a refined inspectorPanel on the left that lists the page's sections and lets me jump to each. Use the page accent color and keep typography matched to the page.">
+            <span class="preset__name">Inspector</span>
+            <span class="preset__desc">page navigator</span>
+          </button>
+          <button type="button" class="preset" data-prompt="Add a quickToolbar bottom-right with 3 specific shortcuts derived from the page's primary actions, plus keyboard hints.">
+            <span class="preset__name">Quick bar</span>
+            <span class="preset__desc">tiny launcher</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="messages" class="stream" aria-label="Conversation"></section>
+
+      <form id="promptForm" class="composer">
+        <label for="prompt" class="sr-only">Describe the page changes you want</label>
+        <div class="composer__field">
+          <textarea id="prompt" rows="3" placeholder="Reshape this page for my workflow…"></textarea>
+          <span class="composer__hint" aria-hidden="true">⌘ ↵</span>
+        </div>
+        <div class="composer__row">
+          <button id="resetButton" type="button" class="textbtn textbtn--quiet">Reset page</button>
+          <button type="submit" class="run-btn">
+            <span>Run agent</span>
+            <span class="run-btn__arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </form>
+    </main>
+
+    <script src="./sidepanel.js" type="module"></script>
+  </body>
+</html>
